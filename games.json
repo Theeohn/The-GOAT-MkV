@@ -1,0 +1,418 @@
+[
+  {
+    "id": "asteroid",
+    "name": "Asteroids",
+    "author": "@rblakesley",
+    "version": "0.03",
+    "description": "An Asteroids Game",
+    "icon": "asteroid/app.png",
+    "previews": [
+      "asteroid/asteroid.mp4"
+    ],
+    "tags": "game",
+    "type": "app",
+    "readme": "asteroid/README.md",
+    "storage": [
+      {
+        "name": "USER/asteroid.js",
+        "url": "asteroid/app.js"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "asteropips",
+    "name": "AsteroPIPs",
+    "author": "@killes007",
+    "version": "1.0.2",
+    "description": "AsteroPIPs is a simple game where you control a spaceship to shoot and avoid space rocks.",
+    "icon": "asteropips/asteropips.png",
+    "previews": [
+      "asteropips/asteropips.mp4"
+    ],
+    "tags": "game",
+    "type": "app",
+    "readme": "asteropips/README.md",
+    "storage": [
+      {
+        "name": "USER/AsteroPIPs.js",
+        "url": "asteropips/AsteroPIPs.min.js"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "flappyroach",
+    "name": "Flappy Roach",
+    "author": "@JLDenson",
+    "version": "1.1.1",
+    "description": "A Fallout inspired version of the popular Flappy Bird game.",
+    "icon": "flappyroach/assets/flappyroach.png",
+    "previews": [
+      "flappyroach/flappyroach.mp4"
+    ],
+    "tags": "game",
+    "type": "app",
+    "readme": "flappyroach/README.md",
+    "storage": [
+      {
+        "name": "USER/flappyroach.js",
+        "url": "flappyroach/app.min.js"
+      },
+      {
+        "name": "USER/FLAPPYROACH/flappyroach.js",
+        "url": "flappyroach/assets/flappyroach.js"
+      },
+      {
+        "name": "USER/FLAPPYROACH/BeetleFlying.wav",
+        "url": "flappyroach/assets/BeetleFlying.wav"
+      },
+      {
+        "name": "USER/FLAPPYROACH/GameOver.wav",
+        "url": "flappyroach/assets/GameOver.wav"
+      },
+      {
+        "name": "USER/FLAPPYROACH/HitGround.wav",
+        "url": "flappyroach/assets/HitGround.wav"
+      },
+      {
+        "name": "USER/FLAPPYROACH/SplatOnPipe.wav",
+        "url": "flappyroach/assets/SplatOnPipe.wav"
+      },
+      {
+        "name": "USER/FLAPPYROACH/StartGame.wav",
+        "url": "flappyroach/assets/StartGame.wav"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "thegoat",
+    "name": "G.O.A.T.",
+    "author": "@Theeohn",
+    "version": "1.0.0",
+    "description": "A text-based recreation of the Vault 101 Generalized Occupational Aptitude Test (G.O.A.T.) from Fallout 3. This holotape recreates all 10 original test questions and answers. Your answers are tallied by skill, and at the end of the test you're assigned a Vault job.",
+    "icon": "thegoat/assets/thegoat.png",
+    "previews": [],
+    "tags": "game",
+    "type": "app",
+    "readme": "thegoat/README.md",
+    "storage": [
+      {
+        "name": "USER/thegoat.js",
+        "url": "thegoat/app.min.js"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "gameexample",
+    "name": "Game Example",
+    "author": "@CodyTolene",
+    "version": "1.0.2",
+    "description": "A game example that you can use as a template for your own game.",
+    "icon": "gameexample/gameexample.png",
+    "previews": [
+      "gameexample/gameexample.mp4"
+    ],
+    "tags": "game,experiment",
+    "type": "app",
+    "readme": "gameexample/README.md",
+    "storage": [
+      {
+        "name": "USER/gameexample.js",
+        "url": "gameexample/app.min.js"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "pipdoom",
+    "name": "Pip-DOOM",
+    "author": "@CodyTolene",
+    "version": "1.3.0",
+    "description": "A DOOM inspired RPG engine for the Pip-Boy 3000 Mk V.",
+    "icon": "pipdoom/assets/pipdoom.png",
+    "previews": [
+      "pipdoom/pipdoom.mp4"
+    ],
+    "tags": "game",
+    "type": "app",
+    "readme": "pipdoom/README.md",
+    "storage": [
+      {
+        "name": "USER/pipdoom.js",
+        "url": "pipdoom/app.min.js"
+      },
+      {
+        "name": "USER/PIP_DOOM/pipdoom.min.js",
+        "url": "pipdoom/assets/pipdoom.min.js"
+      },
+      {
+        "name": "USER/PIP_DOOM/pipdoom-start.min.js",
+        "url": "pipdoom/assets/pipdoom-start.min.js"
+      },
+      {
+        "name": "USER/PIP_DOOM/F_STEP_1.wav",
+        "url": "pipdoom/assets/F_STEP_1.wav"
+      },
+      {
+        "name": "USER/PIP_DOOM/F_STEP_2.wav",
+        "url": "pipdoom/assets/F_STEP_2.wav"
+      },
+      {
+        "name": "USER/PIP_DOOM/LOGO.json",
+        "url": "pipdoom/assets/LOGO.json"
+      },
+      {
+        "name": "USER/PIP_DOOM/OOF.wav",
+        "url": "pipdoom/assets/OOF.wav"
+      },
+      {
+        "name": "USER/PIP_DOOM/PISTOL_0.json",
+        "url": "pipdoom/assets/PISTOL_0.json"
+      },
+      {
+        "name": "USER/PIP_DOOM/PISTOL_1.json",
+        "url": "pipdoom/assets/PISTOL_1.json"
+      },
+      {
+        "name": "USER/PIP_DOOM/RELOAD.wav",
+        "url": "pipdoom/assets/RELOAD.wav"
+      },
+      {
+        "name": "USER/PIP_DOOM/SHOOT.wav",
+        "url": "pipdoom/assets/SHOOT.wav"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "pippong",
+    "name": "Pip-Pong",
+    "author": "@CodyTolene",
+    "version": "1.2.1",
+    "description": "Pip-Pong is a simple game where you control a paddle that hits a ball back and forth.",
+    "icon": "pippong/pippong.png",
+    "previews": [
+      "pippong/pippong.mp4"
+    ],
+    "tags": "game",
+    "type": "app",
+    "readme": "pippong/README.md",
+    "storage": [
+      {
+        "name": "USER/pippong.js",
+        "url": "pippong/PipPong.min.js"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "pipsnake",
+    "name": "Pip-Snake",
+    "author": "@CodyTolene",
+    "version": "1.2.1",
+    "description": "Guide your rad-snake to snacks while avoiding self-inflicted disaster. Good for low-risk simulation recommended by Vault-Tec for maintaining hand-eye coordination during extended shelter stays.",
+    "icon": "pipsnake/pipsnake.png",
+    "previews": [
+      "pipsnake/pipsnake.mp4"
+    ],
+    "tags": "game",
+    "type": "app",
+    "readme": "pipsnake/README.md",
+    "storage": [
+      {
+        "name": "USER/pipsnake.js",
+        "url": "pipsnake/PipSnake.min.js"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "pip2048",
+    "name": "Pip2048",
+    "author": "@killes007",
+    "version": "1.0.2",
+    "description": "A classic 2048 game.",
+    "icon": "pip2048/pip2048.png",
+    "previews": [
+      "pip2048/pip2048.mp4"
+    ],
+    "tags": "game",
+    "type": "app",
+    "readme": "pip2048/README.md",
+    "storage": [
+      {
+        "name": "USER/Pip2048.js",
+        "url": "pip2048/Pip2048.min.js"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "piptactoe",
+    "name": "PipTacToe",
+    "author": "@pip-4111, @JLDenson",
+    "version": "1.1.6",
+    "description": "A fun Tic-Tac-Toe game for the Pip-Boy 3000 Mk V. Now with sounds!",
+    "icon": "piptactoe/assets/piptactoe.png",
+    "tags": "game",
+    "type": "app",
+    "readme": "piptactoe/README.md",
+    "custom": "",
+    "storage": [
+      {
+        "name": "USER/PipTacToe.js",
+        "url": "piptactoe/app.min.js"
+      },
+      {
+        "name": "USER/PIPTACTOE/Loser.wav",
+        "url": "piptactoe/assets/Loser.wav"
+      },
+      {
+        "name": "USER/PIPTACTOE/PlaceO.wav",
+        "url": "piptactoe/assets/PlaceO.wav"
+      },
+      {
+        "name": "USER/PIPTACTOE/PlaceX.wav",
+        "url": "piptactoe/assets/PlaceX.wav"
+      },
+      {
+        "name": "USER/PIPTACTOE/StartGame.wav",
+        "url": "piptactoe/assets/StartGame.wav"
+      },
+      {
+        "name": "USER/PIPTACTOE/StartPlay.wav",
+        "url": "piptactoe/assets/StartPlay.wav"
+      },
+      {
+        "name": "USER/PIPTACTOE/Tied.wav",
+        "url": "piptactoe/assets/Tied.wav"
+      },
+      {
+        "name": "USER/PIPTACTOE/Winner.wav",
+        "url": "piptactoe/assets/Winner.wav"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "piptris",
+    "name": "Piptris",
+    "author": "@CodyTolene",
+    "version": "3.1.1",
+    "description": "Stack, rotate, and clear falling blocks in this Tetris inspired mini-game. Simple, addictive, and perfect for idle moments between scavenging runs or stimpak breaks.",
+    "icon": "piptris/assets/piptris.png",
+    "previews": [
+      "piptris/piptris.mp4"
+    ],
+    "tags": "game",
+    "type": "app",
+    "readme": "piptris/README.md",
+    "storage": [
+      {
+        "name": "USER/piptris.js",
+        "url": "piptris/app.min.js"
+      },
+      {
+        "name": "USER/PIPTRIS/piptris.min.js",
+        "url": "piptris/assets/piptris.min.js"
+      },
+      {
+        "name": "USER/PIPTRIS/piptris.json",
+        "url": "piptris/assets/piptris.json"
+      },
+      {
+        "name": "USER/PIPTRIS/block.json",
+        "url": "piptris/assets/block.json"
+      },
+      {
+        "name": "USER/PIPTRIS/gear.json",
+        "url": "piptris/assets/gear.json"
+      },
+      {
+        "name": "USER/PIPTRIS/nuke.json",
+        "url": "piptris/assets/nuke.json"
+      },
+      {
+        "name": "USER/PIPTRIS/radioactive.json",
+        "url": "piptris/assets/radioactive.json"
+      }
+    ],
+    "storageOptional": [
+      {
+        "label": "Big Band Swing (Music)",
+        "name": "USER/PIPTRIS/piptris-big-band-swing.wav",
+        "sizeKB": 826,
+        "url": "piptris/assets/piptris-big-band-swing.wav"
+      },
+      {
+        "label": "Electro Swing (Music)",
+        "name": "USER/PIPTRIS/piptris-electro-swing.wav",
+        "sizeKB": 1150,
+        "url": "piptris/assets/piptris-electro-swing.wav"
+      },
+      {
+        "label": "Symphony (Music)",
+        "name": "USER/PIPTRIS/piptris-symphony.wav",
+        "sizeKB": 1614,
+        "url": "piptris/assets/piptris-symphony.wav"
+      },
+      {
+        "label": "Whimsical (Music)",
+        "name": "USER/PIPTRIS/piptris-whimsical.wav",
+        "sizeKB": 1635,
+        "url": "piptris/assets/piptris-whimsical.wav"
+      }
+    ]
+  },
+  {
+    "id": "portahack",
+    "name": "Porta Hack",
+    "author": "@pip-4111 @CodyTolene",
+    "version": "1.2.0",
+    "description": "A recreation of the in-game hacking sequence, played right from your wrist!",
+    "icon": "portahack/assets/portahack.png",
+    "previews": [
+      "portahack/portahack.mp4"
+    ],
+    "tags": "game",
+    "type": "app",
+    "readme": "portahack/README.md",
+    "storage": [
+      {
+        "name": "USER/portahack.js",
+        "url": "portahack/app.min.js"
+      },
+      {
+        "name": "USER/PORTA_HACK/portahack.min.js",
+        "url": "portahack/assets/portahack.min.js"
+      },
+      {
+        "name": "USER/PORTA_HACK/STARTHACK.avi",
+        "url": "portahack/assets/STARTHACK.avi"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "vaultbreaker",
+    "name": "Vault Breaker",
+    "author": "@TetrisKid48",
+    "version": "1.0.2",
+    "description": "A classic brick-breaking game.",
+    "icon": "vaultbreaker/vaultbreaker.png",
+    "previews": [],
+    "tags": "game",
+    "type": "app",
+    "readme": "vaultbreaker/README.md",
+    "storage": [
+      {
+        "name": "USER/vaultbreaker.js",
+        "url": "vaultbreaker/VaultBreaker.js"
+      }
+    ],
+    "storageOptional": []
+  }
+]
