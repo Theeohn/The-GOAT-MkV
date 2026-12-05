@@ -43,7 +43,7 @@ overly-honest proctor.
 
 ### License
 
-This game is licensed under the MIT License. See
+This app is licensed under the MIT License. See
 [MIT](https://opensource.org/license/mit/) for more information.
 
 `SPDX-License-Identifier: MIT`
