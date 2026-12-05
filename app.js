@@ -345,8 +345,10 @@
     Pip.updateBrightness();
   }
 
-  // Called by the OS when the mode dial is turned
-  Pip.remove = function () {
+  // Unhooks the app. Called by the OS when the mode dial is turned,
+  // and by the screen timer below when the power button is pressed or the
+  // Pip-Boy goes to sleep. Safe to run more than once.
+  function unhook() {
     if (flipInterval) clearInterval(flipInterval);
     flipInterval = undefined;
     Pip.removeListener('knob1', onKnob1);
@@ -356,7 +358,8 @@
     if (Pip.kickIdleTimer) Pip.kickIdleTimer();
     G = Q = R = scores = wrapCache = undefined;
     g.clear();
-  };
+  }
+  Pip.remove = unhook;
 
   if (Pip.audioStop) Pip.audioStop();
   g.clear();
@@ -366,6 +369,11 @@
   Pip.on('knob2', onKnob2);
   Pip.on('torch', onTorch);
 
-  // Re-blit regularly so the screen keeps the Pip-Boy scanline effect
-  flipInterval = setInterval(() => G.flip(), 50);
+  // Re-blit regularly so the screen keeps the Pip-Boy scanline effect. The
+  // Mk V OS doesn't unhook apps when the screen goes off, so a press of the
+  // power button (or the Pip-Boy going to sleep) unhooks the app here.
+  flipInterval = setInterval(() => {
+    if (Pip.sleeping || (global.BTN_POWER && BTN_POWER.read())) unhook();
+    else G.flip();
+  }, 50);
 })();
