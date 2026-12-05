@@ -189,31 +189,24 @@
     wrapCache,
     flipInterval;
 
-  function drawBorder() {
-    G.setColor(3)
-      .drawRect(4, 4, 395, 295)
-      .drawRect(6, 6, 393, 293)
-      .fillRect(140, 4, 260, 8)
-      .fillRect(140, 291, 260, 295)
-      .fillRect(4, 110, 8, 190)
-      .fillRect(391, 110, 395, 190);
-  }
+  // The Mk V screen bezel is a rounded squircle that hides the outer edge of
+  // the display, so everything is drawn at least 8px inside the buffer
+  // (x 8-391, y 8-291) and kept out of the rounded corners.
 
   function drawTitle() {
     G.clear();
-    drawBorder();
     G.setColor(3)
       .setFontMonofonto23()
       .setFontAlign(0, 0)
-      .drawString('The', 200, 42)
+      .drawString('The', 200, 52)
       .setFontMonofonto36()
-      .drawString('G.O.A.T.', 206, 78)
+      .drawString('G.O.A.T.', 206, 88)
       .setFontMonofonto16()
-      .drawString('Press the left wheel to begin your test!', 200, 140)
-      .drawRect(26, 122, 374, 158)
+      .drawString('Press the left wheel to begin your test!', 200, 150)
+      .drawRect(26, 132, 374, 168)
       .setFontMonofonto23()
-      .drawString('Generalized Occupational', 200, 205)
-      .drawString('Aptitude Test', 200, 233);
+      .drawString('Generalized Occupational', 200, 215)
+      .drawString('Aptitude Test', 200, 243);
     G.flip();
   }
 
@@ -223,7 +216,7 @@
     wrapCache = {
       i: i,
       q: G.wrapString(Q[i][0], 368),
-      a: Q[i][1].map((t) => G.wrapString(t, 356)),
+      a: Q[i][1].map((t) => G.wrapString(t, 344)),
     };
     return wrapCache;
   }
@@ -231,14 +224,15 @@
   function drawQuestion() {
     'ram';
     G.clear();
-    drawBorder();
     const w = wrap(qi);
 
-    // Question header box
-    G.drawRect(12, 12, 152, 36)
+    // Question header box, centered so it stays clear of the top corners
+    G.setColor(3)
+      .drawRect(122, 15, 278, 38)
       .setFontMonofonto16()
-      .setFontAlign(-1, -1)
-      .drawString('QUESTION ' + (qi + 1) + ' OF 10', 18, 15);
+      .setFontAlign(0, -1)
+      .drawString('QUESTION ' + (qi + 1) + ' OF 10', 200, 18)
+      .setFontAlign(-1, -1);
 
     // Question text
     let y = 44;
@@ -248,15 +242,16 @@
     }
     y += 6;
 
-    // Answers, the selected one on a shaded box
+    // Answers, the selected one on a shaded box. The longest page
+    // (question 9) ends at y 281, clear of the rounded bottom corners.
     for (let i = 0; i < 4; i++) {
       const rows = w.a[i];
       const rh = 18 * rows.length + 6;
-      if (i === sel) G.setColor(1).fillRect(14, y, 385, y + rh);
+      if (i === sel) G.setColor(1).fillRect(18, y, 381, y + rh);
       G.setColor(i === sel ? 3 : 2);
       for (let r = 0; r < rows.length; r++)
-        G.drawString(rows[r], 22, y + 3 + r * 18);
-      y += rh + 4;
+        G.drawString(rows[r], 26, y + 3 + r * 18);
+      y += rh + 3;
     }
     G.flip();
   }
@@ -272,7 +267,6 @@
       }
     const job = R[best];
     G.clear();
-    drawBorder();
 
     G.setColor(3)
       .setFontMonofonto28()
