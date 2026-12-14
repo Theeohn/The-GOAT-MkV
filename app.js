@@ -210,13 +210,18 @@
     G.flip();
   }
 
-  function wrap(i) {
-    if (wrapCache && wrapCache.i === i) return wrapCache;
+  // Wraps the current question's text, once per question.
+  // Keep this function without parameters: terser inlines it, and an inlined
+  // parameter becomes a `var`. Espruino doesn't hoist `var`, so the write
+  // before the declaration lands on the outer variable with the same short
+  // name (in 1.0.0 that was the screen timer handle).
+  function wrap() {
+    if (wrapCache && wrapCache.i === qi) return wrapCache;
     G.setFontMonofonto16();
     wrapCache = {
-      i: i,
-      q: G.wrapString(Q[i][0], 368),
-      a: Q[i][1].map((t) => G.wrapString(t, 344)),
+      i: qi,
+      q: G.wrapString(Q[qi][0], 368),
+      a: Q[qi][1].map((t) => G.wrapString(t, 344)),
     };
     return wrapCache;
   }
@@ -224,7 +229,14 @@
   function drawQuestion() {
     'ram';
     G.clear();
-    const w = wrap(qi);
+    // All locals are declared here, not inside the loops: Espruino's block
+    // scoping is weaker than the minifier assumes.
+    const w = wrap();
+    let y = 44,
+      i,
+      r,
+      rows,
+      rh;
 
     // Question header box, centered so it stays clear of the top corners
     G.setColor(3)
@@ -235,8 +247,7 @@
       .setFontAlign(-1, -1);
 
     // Question text
-    let y = 44;
-    for (let i = 0; i < w.q.length; i++) {
+    for (i = 0; i < w.q.length; i++) {
       G.drawString(w.q[i], 16, y);
       y += 18;
     }
@@ -244,12 +255,12 @@
 
     // Answers, the selected one on a shaded box. The longest page
     // (question 9) ends at y 281, clear of the rounded bottom corners.
-    for (let i = 0; i < 4; i++) {
-      const rows = w.a[i];
-      const rh = 18 * rows.length + 6;
+    for (i = 0; i < 4; i++) {
+      rows = w.a[i];
+      rh = 18 * rows.length + 6;
       if (i === sel) G.setColor(1).fillRect(18, y, 381, y + rh);
       G.setColor(i === sel ? 3 : 2);
-      for (let r = 0; r < rows.length; r++)
+      for (r = 0; r < rows.length; r++)
         G.drawString(rows[r], 26, y + 3 + r * 18);
       y += rh + 3;
     }
@@ -258,9 +269,11 @@
 
   function drawResult() {
     let best = '',
-      top = -1;
+      top = -1,
+      k,
+      i;
     const keys = Object.keys(scores).sort();
-    for (let k = 0; k < keys.length; k++)
+    for (k = 0; k < keys.length; k++)
       if (scores[keys[k]] > top) {
         top = scores[keys[k]];
         best = keys[k];
@@ -279,8 +292,7 @@
 
     G.setColor(2).setFontMonofonto16();
     const flav = G.wrapString(job[1], 372);
-    for (let i = 0; i < flav.length; i++)
-      G.drawString(flav[i], 200, 132 + i * 20);
+    for (i = 0; i < flav.length; i++) G.drawString(flav[i], 200, 132 + i * 20);
 
     G.setColor(3)
       .setFontAlign(0, 1)
@@ -307,6 +319,7 @@
   function onKnob1(dir) {
     'ram';
     const t = getTime();
+    let skill;
     if (t - lastKnob < 0.03) return;
     lastKnob = t;
     if (Pip.knob1Click) Pip.knob1Click(dir);
@@ -323,7 +336,7 @@
       }
     } else if (dir) move(-dir);
     else {
-      const skill = Q[qi][2][sel];
+      skill = Q[qi][2][sel];
       if (skill) scores[skill] = (scores[skill] || 0) + 1;
       nextQuestion();
     }
@@ -374,6 +387,6 @@
   // power button (or the Pip-Boy going to sleep) unhooks the app here.
   flipInterval = setInterval(() => {
     if (Pip.sleeping || (global.BTN_POWER && BTN_POWER.read())) unhook();
-    else G.flip();
+    else if (G) G.flip();
   }, 50);
 })();
